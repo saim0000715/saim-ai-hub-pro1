@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b16">
+<title>SAIM AI HUB PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b16;color:#f8fafc;font-family:Arial,sans-serif}
+header{padding:20px;background:#111827;border-bottom:1px solid #30364a}
+.brand{font-size:23px;font-weight:900;color:#eac76a}
+header p{color:#aab2c5;font-size:13px}
+main{padding:18px;max-width:700px;margin:auto}
+.hero{padding:25px 18px;background:linear-gradient(135deg,#1d2540,#111827);border:1px solid #41435a;border-radius:20px}
+h1{font-size:30px;margin:8px 0}
+.gold{color:#f4d27b}
+p{line-height:1.6;color:#c4ccdc}
+.card{background:#111827;border:1px solid #30384c;border-radius:16px;padding:17px;margin:14px 0}
+h2{font-size:19px}
+label{display:block;margin:12px 0 6px;color:#c4ccdc}
+input,textarea,select{width:100%;padding:13px;background:#080b16;color:white;border:1px solid #424b61;border-radius:9px;font-size:15px}
+button,.btn{display:inline-block;padding:12px 15px;background:#e9c66e;color:#111827;border:0;border-radius:9px;font-weight:bold;text-decoration:none;margin-top:10px;cursor:pointer}
+.secondary{background:#252e43;color:white}
+.result{white-space:pre-wrap;overflow-wrap:anywhere;color:#f4d27b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+small{color:#9ca8bd}
+footer{text-align:center;padding:25px;color:#929bb0}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">✦ SAIM AI HUB PRO</div>
+  <p>One hub. Many creative tools.</p>
+</header>
+<main>
+  <section class="hero">
+    <small>YOUR AI CREATIVE STUDIO</small>
+    <h1>Create more with <span class="gold">AI</span></h1>
+    <p>Video ideas, captions, logo prompts and creator tools in one place.</p>
+    <a class="btn" href="#tools">Explore Tools ↓</a>
+  </section>
+
+  <section class="card" id="login">
+    <h2>🔐 Account</h2>
+    <p>Google Login Firebase connect karne ke baad yahan enable hoga.</p>
+    <button class="secondary" onclick="alert('Google Login abhi configure nahi hua. Firebase setup next step hai.')">Continue with Google</button>
+  </section>
+
+  <section id="tools">
+    <h2>⚡ AI Tools</h2>
+    <div class="grid">
+      <div class="card"><b>🎬 Video Maker</b><p>Video prompt banayein</p></div>
+      <div class="card"><b>🖼️ Logo Maker</b><p>Logo ideas likhein</p></div>
+      <div class="card"><b>✍️ Caption Maker</b><p>Social captions</p></div>
+      <div class="card"><b>📈 TikTok Trends</b><p>Content planning</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎬 Video Prompt Maker</h2>
+    <label>Video idea</label>
+    <textarea id="idea" rows="3" placeholder="Example: cute cat cooking in a tiny kitchen"></textarea>
+    <label>Duration</label>
+    <select id="duration"><option>10 seconds</option><option>30 seconds</option><option>1 minute</option></select>
+    <button onclick="makePrompt()">Create Prompt</button>
+    <p class="result" id="videoResult"></p>
+    <button class="secondary" onclick="copyText('videoResult')">Copy Prompt</button>
+  </section>
+
+  <section class="card">
+    <h2>✍️ Caption Maker</h2>
+    <label>Video topic</label>
+    <input id="topic" placeholder="Enter your video topic">
+    <button onclick="makeCaption()">Generate Caption</button>
+    <p class="result" id="captionResult"></p>
+    <button class="secondary" onclick="copyText('captionResult')">Copy Caption</button>
+  </section>
+
+  <section class="card">
+    <h2>🖼️ Logo Prompt Maker</h2>
+    <label>Brand name</label>
+    <input id="brand" placeholder="Your brand name">
+    <label>Style</label>
+    <select id="style"><option>Premium black and gold</option><option>Gaming red and black</option><option>Modern blue technology</option></select>
+    <button onclick="makeLogo()">Create Logo Prompt</button>
+    <p class="result" id="logoResult"></p>
+    <button class="secondary" onclick="copyText('logoResult')">Copy Prompt</button>
+  </section>
+
+  <section class="card" id="premium">
+    <h2>👑 Premium — Rs. 399</h2>
+    <p>Free tier: planned daily limits of 5–6 short video generations, subject to provider availability.</p>
+    <p>Premium: higher limits and longer videos when supported by the AI provider.</p>
+    <p><b>EasyPaisa:</b> 03082788770<br><b>Account name:</b> Akhtar Ali</p>
+    <p>Payment ke baad verification zaroori hogi. Abhi payment automatic verify nahi hoti.</p>
+    <button onclick="alert('Payment verification backend aur admin approval abhi setup hona baaki hai.')">Request Premium</button>
+  </section>
+
+  <section class="card">
+    <h2>📲 Download Our App</h2>
+    <p>Apni actual APK file upload karne ke baad download link yahan lagayein.</p>
+    <small>APK link abhi add nahi kiya gaya.</small>
+  </section>
+
+  <section class="card">
+    <h2>📢 Latest Updates</h2>
+    <p>SAIM AI HUB PRO — Initial website version.</p>
+  </section>
+</main>
+<footer>SAIM AI HUB PRO · Creator Tools Studio</footer>
+<script>
+function makePrompt(){
+ const idea=document.getElementById('idea').value.trim();
+ const duration=document.getElementById('duration').value;
+ document.getElementById('videoResult').textContent=idea?
+ "Create a vertical 9:16 video, duration "+duration+". Idea: "+idea+". Add clear visual storytelling, smooth motion, detailed setting and suitable sound design.":
+ "Pehle apni video idea likhein.";
+}
+function makeCaption(){
+ const topic=document.getElementById('topic').value.trim();
+ document.getElementById('captionResult').textContent=topic?
+ topic+" ✨ Watch till the end! Follow for more. #fyp #viral #shorts":
+ "Pehle video topic likhein.";
+}
+function makeLogo(){
+ const brand=document.getElementById('brand').value.trim();
+ const style=document.getElementById('style').value;
+ document.getElementById('logoResult').textContent=brand?
+ "Design a professional logo for "+brand+". Style: "+style+". Create a clear, memorable icon, polished typography and a clean composition.":
+ "Pehle brand name likhein.";
+}
+function copyText(id){
+ const value=document.getElementById(id).textContent;
+ if(value)navigator.clipboard?.writeText(value).then(()=>alert('Copied!')).catch(()=>alert(value));
+}
+</script>
+</body>
+</html>
